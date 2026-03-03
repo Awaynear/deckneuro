@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awaynear | Pitch Decks Engineered for Investment</title>
+  <meta name="description" content="From Seed to Series A—Awaynear builds high-stakes pitch decks that combine MBA strategy with industrial precision. Don't just present. Persuade." />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Syne (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================
+       BASE & SCROLL SNAP
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Scroll snap container */
+    .snap-container {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    /* Each section snaps */
+    .snap-section {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+      padding: 1rem 2rem;
+    }
+
+    #site-header.scrolled {
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(99, 102, 241, 0.2);
+    }
+
+    /* =====================================================
+       NOISE TEXTURE OVERLAY
+    ===================================================== */
+    .noise-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =====================================================
+       GRID LINE BACKGROUNDS
+    ===================================================== */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* =====================================================
+       GLOWING GRADIENT ORBS
+    ===================================================== */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       HERO TITLE GRADIENT
+    ===================================================== */
+    .gradient-text {
+      background: linear-gradient(135deg, #e2e8f0 0%, #818cf8 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* =====================================================
+       GLOW BORDER (Pro Card)
+    ===================================================== */
+    .glow-card {
+      position: relative;
+      border: 1px solid rgba(99, 102, 241, 0.6);
+      box-shadow:
+        0 0 30px rgba(99, 102, 241, 0.25),
+        0 0 60px rgba(99, 102, 241, 0.1),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .glow-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6, #6366f1);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       TIMELINE
+    ===================================================== */
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(99,102,241,0.5), transparent);
+      transform: translateX(-50%);
+    }
+
+    /* =====================================================
+       ANIMATIONS
+    ===================================================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(99,102,241,0.3); }
+      50%       { box-shadow: 0 0 40px rgba(99,102,241,0.6); }
+    }
+
+    .animate-fade-up { animation: fadeUp 0.8s ease forwards; }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+    .pulse-glow  { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+    /* =====================================================
+       FORM INPUTS
+    ===================================================== */
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: #e2e8f0;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(99,102,241,0.7);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+
+    .form-input::placeholder { color: rgba(148,163,184,0.5); }
+
+    /* =====================================================
+       SLIDE BADGE PILLS
+    ===================================================== */
+    .slide-pill {
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.25);
+      transition: all 0.3s;
+    }
+
+    .slide-pill:hover {
+      background: rgba(99,102,241,0.2);
+      border-color: rgba(99,102,241,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       MOBILE: disable scroll snap for better UX
+    ===================================================== */
+    @media (max-width: 768px) {
+      .snap-container {
+        scroll-snap-type: none;
+        height: auto;
+        overflow-y: auto;
+      }
+
+      .snap-section {
+        min-height: auto;
+        padding-top: 5rem;
+        padding-bottom: 4rem;
+      }
+    }
+
+    /* =====================================================
+       SCROLL INDICATOR
+    ===================================================== */
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50%       { transform: translateY(8px); opacity: 0.4; }
+    }
+
+    .scroll-indicator { animation: scrollBounce 1.8s ease-in-out infinite; }
+
+    /* Horizontal rule gradient */
+    .hr-gradient {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(99,102,241,0.4), transparent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       FIXED HEADER
+  ===================================================== -->
+  <header id="site-header">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="font-display font-800 text-xl tracking-widest text-white uppercase">
+        AWAY<span class="text-indigo-400">NEAR</span>
+      </a>
+
+      <!-- Nav Links (desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-body text-slate-400">
+        <a href="#problem"    class="hover:text-white transition-colors">The Problem</a>
+        <a href="#methodology" class="hover:text-white transition-colors">Methodology</a>
+        <a href="#framework"  class="hover:text-white transition-colors">Framework</a>
+        <a href="#pricing"    class="hover:text-white transition-colors">Pricing</a>
+      </nav>
+
+      <!-- CTA -->
+      <a href="#pricing"
+         class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-body font-medium px-5 py-2.5 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/30">
+        Get Started
+      </a>
+    </div>
+  </header>
+
+
+  <!-- =====================================================
+       SCROLL SNAP CONTAINER
+  ===================================================== -->
+  <div class="snap-container" id="scroll-container">
+
+    <!-- ==================================================
+         SECTION 1: HERO
+    =================================================== -->
+    <section id="hero" class="snap-section noise-overlay grid-bg overflow-hidden">
+
+      <!-- Orbs -->
+      <div class="orb w-96 h-96 bg-indigo-600 opacity-20 top-10 -left-20"></div>
+      <div class="orb w-80 h-80 bg-blue-500 opacity-15 bottom-20 right-0"></div>
+      <div class="orb w-64 h-64 bg-violet-700 opacity-10 top-1/2 left-1/2"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-24 text-center">
+
+        <!-- Eyebrow -->
+        <p class="inline-flex items-center gap-2 text-xs font-body font-medium tracking-[0.2em] uppercase text-indigo-400 mb-6 opacity-0 animate-fade-up delay-100"
+           style="opacity:0">
+          <span class="w-8 h-px bg-indigo-400"></span>
+          Pitch Decks · MBA Strategy · Industrial Design
+          <span class="w-8 h-px bg-indigo-400"></span>
+        </p>
+
+        <!-- Title -->
+        <h1 class="font-display font-800 text-5xl md:text-7xl lg:text-8xl leading-none mb-8 gradient-text opacity-0 animate-fade-up delay-200"
+            style="opacity:0">
+          Your Vision,<br />Engineered for<br />
+          <span class="relative inline-block">
+            Investment.
+            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 400 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 10 Q100 2 200 8 Q300 14 398 6" stroke="url(#underline-grad)" stroke-width="2.5" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="underline-grad" x1="0" y1="0" x2="400" y2="0">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#60a5fa"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+        </h1>
+
+        <!-- Sub-headline -->
+        <p class="font-body text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed opacity-0 animate-fade-up delay-300"
+           style="opacity:0">
+          From Seed to Series A—we build high-stakes pitch decks that combine MBA strategy with industrial precision.
+          Don't just present. <em class="text-slate-200 not-italic">Persuade.</em>
+        </p>
+
+        <!-- CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0 animate-fade-up delay-400"
+             style="opacity:0">
+          <a href="#pricing"
+             class="group relative overflow-hidden bg-indigo-600 hover:bg-indigo-500 text-white font-body font-medium px-8 py-4 rounded-xl transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-500/40 text-base">
+            Unlock Your Funding
+            <span class="ml-2 group-hover:translate-x-1 transition-transform inline-block">→</span>
+          </a>
+          <a href="#methodology"
+             class="text-slate-400 hover:text-white font-body text-sm transition-colors">
+            See our methodology ↓
+          </a>
+        </div>
+
+        <!-- Floating stat badges -->
+        <div class="flex flex-wrap justify-center gap-4 mt-16 opacity-0 animate-fade-up"
+             style="opacity:0; animation-delay:0.5s">
+          <div class="px-5 py-3 rounded-xl bg-slate-800/60 border border-slate-700/50 text-sm font-body float-anim"
+               style="animation-delay:0s">
+            <span class="text-indigo-400 font-display font-700 text-xl">3 min</span>
+            <span class="text-slate-400 ml-2">avg investor review</span>
+          </div>
+          <div class="px-5 py-3 rounded-xl bg-slate-800/60 border border-slate-700/50 text-sm font-body float-anim"
+               style="animation-delay:0.5s">
+            <span class="text-blue-400 font-display font-700 text-xl">15</span>
+            <span class="text-slate-400 ml-2">engineered slides</span>
+          </div>
+          <div class="px-5 py-3 rounded-xl bg-slate-800/60 border border-slate-700/50 text-sm font-body float-anim"
+               style="animation-delay:1s">
+            <span class="text-violet-400 font-display font-700 text-xl">MBA</span>
+            <span class="text-slate-400 ml-2">narrative frameworks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 scroll-indicator hidden md:flex">
+        <span class="text-xs text-slate-600 font-body tracking-widest uppercase">Scroll</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" class="text-indigo-500">
+          <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.5"/>
+          <rect x="6.5" y="5" width="3" height="6" rx="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================================================
+     SECTION 2: SOCIAL PROOF - The Decks That Closed the Room
+=================================================== -->
+<section id="social-proof" class="snap-section noise-overlay overflow-hidden">
+
+  <div class="orb w-80 h-80 bg-indigo-700 opacity-10 top-0 right-0"></div>
+  <div class="orb w-72 h-72 bg-blue-800 opacity-10 bottom-0 left-0"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+
+    <!-- Section Label -->
+    <p class="font-body text-xs tracking-[0.2em] uppercase text-indigo-400 mb-4 text-center">
+      Client Results
+    </p>
+
+    <!-- Section Title -->
+    <h2 class="font-display font-800 text-5xl md:text-6xl text-white mb-4 leading-tight text-center">
+      The Decks That <span class="gradient-text">Closed the Room.</span>
+    </h2>
+
+    <!-- Subtitle -->
+    <p class="font-body text-slate-500 text-center max-w-xl mx-auto mb-16">
+      Founders who trusted Awaynear to engineer their raise. In their own words.
+    </p>
+
+    <!-- 3-Column Testimonial Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- -----------------------------------------------
+           Box 1: VeloDynamics Systems - Tech/Hardware
+      ----------------------------------------------- -->
+      <div class="group relative p-8 rounded-2xl flex flex-col gap-6
+                  bg-white/5 backdrop-blur-sm
+                  border border-white/10
+                  hover:border-indigo-500/40
+                  hover:bg-white/8
+                  transition-all duration-300 hover:-translate-y-1">
+
+        <!-- Logo -->
+        <!-- REPLACE src="" with your Wix Media Manager URL for VeloDynamics logo -->
+        <div class="h-16 flex items-center justify-center w-full">
+          <img
+            <img
+src="https://static.wixstatic.com/media/5b4122_23e941966502445a92cd43a9ea6dbd18~mv2.png"
+  alt="VeloDynamics Systems Logo" 
+            alt="VeloDynamics Systems Logo"
+            class="h-14 w-auto max-w-[160px] object-contain grayscale opacity-70 group-hover:opacity-90 transition-opacity mx-auto"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback placeholder shown if image src is empty or fails to load -->
+          <div class="hidden h-8 px-4 rounded-md bg-white/10 border border-white/15 items-center justify-center">
+            <span class="font-display font-700 text-slate-400 text-xs tracking-widest">VELODYNAMICS</span>
+          </div>
+        </div>
+
+        <!-- Startup Name -->
+        <p class="font-display font-700 text-blue-400 text-base">
+          VeloDynamics Systems
+        </p>
+
+        <!-- Testimonial -->
+        <blockquote class="font-body text-slate-400 text-sm leading-relaxed flex-1">
+          "Awaynear didn't just design slides; they translated our complex hardware specs into a narrative that investors actually understood. We closed our pre-seed in record time."
+        </blockquote>
+
+        <!-- Executive -->
+        <div class="flex items-center gap-3 pt-4 border-t border-white/8">
+          <div class="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center flex-shrink-0">
+            <span class="font-display font-700 text-indigo-400 text-xs">MT</span>
+          </div>
+          <div>
+            <p class="font-body text-white text-sm font-medium">Marcus Thorne</p>
+            <p class="font-body text-slate-500 text-xs">CEO & Co-Founder</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- -----------------------------------------------
+           Box 2: ApexStream AI - SaaS/Scaling
+      ----------------------------------------------- -->
+      <div class="group relative p-8 rounded-2xl flex flex-col gap-6
+                  bg-white/5 backdrop-blur-sm
+                  border border-white/10
+                  hover:border-indigo-500/40
+                  hover:bg-white/8
+                  transition-all duration-300 hover:-translate-y-1">
+
+        <!-- Logo -->
+        <!-- REPLACE src="" with your Wix Media Manager URL for ApexStream logo -->
+        <div class="h-16 flex items-center justify-center w-full">
+          <img
+            src="https://static.wixstatic.com/media/5b4122_6337e0568a804e14bead82e7eedae84f~mv2.png"
+            alt="ApexStream AI Logo"
+            class="h-14 w-auto max-w-[240px] object-contain grayscale opacity-90 group-hover:opacity-100 transition-opacity mx-auto"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback placeholder -->
+          <div class="hidden h-8 px-4 rounded-md bg-white/10 border border-white/15 items-center justify-center">
+            <span class="font-display font-700 text-slate-400 text-xs tracking-widest">APEXSTREAM</span>
+          </div>
+        </div>
+
+        <!-- Startup Name -->
+        <p class="font-display font-700 text-blue-400 text-base">
+          ApexStream AI
+        </p>
+
+        <!-- Testimonial -->
+        <blockquote class="font-body text-slate-400 text-sm leading-relaxed flex-1">
+          "The MBA-led strategy was the turning point for our Series A. We went from 'too technical' to 'highly investable' overnight. The ROI on this deck was instantaneous."
+        </blockquote>
+
+        <!-- Executive -->
+        <div class="flex items-center gap-3 pt-4 border-t border-white/8">
+          <div class="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center flex-shrink-0">
+            <span class="font-display font-700 text-indigo-400 text-xs">SC</span>
+          </div>
+          <div>
+            <p class="font-body text-white text-sm font-medium">Sarah Chen</p>
+            <p class="font-body text-slate-500 text-xs">Head of Operations</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- -----------------------------------------------
+           Box 3: ForgeLogic Robotics - Industrial/IoT
+      ----------------------------------------------- -->
+      <div class="group relative p-8 rounded-2xl flex flex-col gap-6
+                  bg-white/5 backdrop-blur-sm
+                  border border-white/10
+                  hover:border-indigo-500/40
+                  hover:bg-white/8
+                  transition-all duration-300 hover:-translate-y-1">
+
+        <!-- Logo -->
+        <!-- REPLACE src="" with your Wix Media Manager URL for ForgeLogic logo -->
+        <div class="h-16 flex items-center justify-center w-full">
+          <img
+            src="https://static.wixstatic.com/media/5b4122_61f2187b8c3d49b98b31d5a0f540a9cd~mv2.png"
+            alt="ForgeLogic Robotics Logo"
+            class="h-14 w-auto max-w-[160px] object-contain grayscale opacity-90 group-hover:opacity-100 transition-opacity mx-auto"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback placeholder -->
+          <div class="hidden h-8 px-4 rounded-md bg-white/10 border border-white/15 items-center justify-center">
+            <span class="font-display font-700 text-slate-400 text-xs tracking-widest">FORGELOGIC</span>
+          </div>
+        </div>
+
+        <!-- Startup Name -->
+        <p class="font-display font-700 text-blue-400 text-base">
+          ForgeLogic Robotics
+        </p>
+
+        <!-- Testimonial -->
+        <blockquote class="font-body text-slate-400 text-sm leading-relaxed flex-1">
+          "Rarely do you find a designer who understands engineering. Awaynear removed every bit of friction from our pitch. Our lead investor called it the cleanest deck of the year."
+        </blockquote>
+
+        <!-- Executive -->
+        <div class="flex items-center gap-3 pt-4 border-t border-white/8">
+          <div class="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center flex-shrink-0">
+            <span class="font-display font-700 text-indigo-400 text-xs">DL</span>
+          </div>
+          <div>
+            <p class="font-body text-white text-sm font-medium">David Larsson</p>
+            <p class="font-body text-slate-500 text-xs">CTO</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- ==================================================
+         SECTION 2: THE PROBLEM
+    =================================================== -->
+    <section id="problem" class="snap-section noise-overlay overflow-hidden">
+
+      <div class="orb w-72 h-72 bg-red-700 opacity-10 top-0 right-0"></div>
+      <div class="orb w-96 h-96 bg-indigo-800 opacity-10 bottom-0 left-0"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+
+        <!-- Label -->
+        <p class="font-body text-xs tracking-[0.2em] uppercase text-indigo-400 mb-4">The Problem</p>
+
+        <!-- Title -->
+        <h2 class="font-display font-800 text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight">
+          The Due Diligence<br />
+          <span class="gradient-text">Trap.</span>
+        </h2>
+
+        <div class="hr-gradient mb-12 max-w-xs"></div>
+
+        <!-- Body Copy -->
+        <p class="font-body text-lg md:text-xl text-slate-400 max-w-3xl mb-16 leading-relaxed">
+          Most pitch decks are <span class="text-slate-200">"artwork without an engine."</span> They look good but fail the due diligence test. Investors spend an average of
+          <span class="text-indigo-400 font-medium">3 minutes</span> on a deck. If your narrative has friction, you've already lost.
+          <br /><br />
+          <em class="text-slate-300 not-italic">We remove the noise so your ROI speaks for itself.</em>
+        </p>
+
+        <!-- 3 Problem Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Card 1: Narrative Friction -->
+          <div class="group p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition-all duration-300 hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6 group-hover:bg-indigo-500/20 transition-colors">
+              <!-- Narrative Friction Icon -->
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" class="text-indigo-400">
+                <path d="M4 7h20M4 14h14M4 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="22" cy="20" r="4" stroke="currentColor" stroke-width="2"/>
+                <path d="M22 18v2l1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-700 text-xl text-white mb-3">Narrative Friction</h3>
+            <p class="font-body text-slate-500 text-sm leading-relaxed">
+              Disjointed storytelling that forces investors to connect dots instead of feeling the momentum of your vision.
+            </p>
+          </div>
+
+          <!-- Card 2: Visual Noise -->
+          <div class="group p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 transition-all duration-300 hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+              <!-- Visual Noise Icon -->
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" class="text-blue-400">
+                <rect x="3" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="15" y="3" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="3" y="15" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                <rect x="15" y="15" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M13 13l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-700 text-xl text-white mb-3">Visual Noise</h3>
+            <p class="font-body text-slate-500 text-sm leading-relaxed">
+              Cluttered slides that dilute your message. Every element fighting for attention means no element wins.
+            </p>
+          </div>
+
+          <!-- Card 3: Strategic Gaps -->
+          <div class="group p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-violet-500/40 transition-all duration-300 hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mb-6 group-hover:bg-violet-500/20 transition-colors">
+              <!-- Strategic Gaps Icon -->
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" class="text-violet-400">
+                <path d="M14 4v4M14 20v4M4 14h4M20 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-700 text-xl text-white mb-3">Strategic Gaps</h3>
+            <p class="font-body text-slate-500 text-sm leading-relaxed">
+              Missing financial logic, undefended market assumptions, and no clear path from ask to outcome.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         SECTION 3: METHODOLOGY
+    =================================================== -->
+    <section id="methodology" class="snap-section noise-overlay overflow-hidden">
+
+      <div class="orb w-96 h-96 bg-indigo-700 opacity-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+
+        <p class="font-body text-xs tracking-[0.2em] uppercase text-indigo-400 mb-4">The Awaynear Methodology</p>
+        <h2 class="font-display font-800 text-5xl md:text-6xl lg:text-7xl text-white mb-4 leading-tight">
+          The Blueprint<br />
+          <span class="gradient-text">for Success.</span>
+        </h2>
+
+        <div class="hr-gradient mb-16 max-w-xs"></div>
+
+        <!-- Timeline Steps -->
+        <div class="relative">
+          <!-- Vertical line (desktop only) -->
+          <div class="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px"
+               style="background: linear-gradient(to bottom, transparent, rgba(99,102,241,0.4) 20%, rgba(99,102,241,0.4) 80%, transparent);">
+          </div>
+
+          <!-- Step 1 -->
+          <div class="flex flex-col lg:flex-row items-center gap-8 mb-16">
+            <div class="lg:w-1/2 lg:text-right lg:pr-16">
+              <span class="font-display font-700 text-indigo-500 text-xs tracking-widest uppercase">Step 01</span>
+              <h3 class="font-display font-700 text-2xl md:text-3xl text-white mt-2 mb-3">Narrative Audit</h3>
+              <p class="font-body text-slate-400 leading-relaxed">
+                We deconstruct your existing story using proven MBA frameworks—Problem/Solution, Jobs-to-be-Done, and the Pyramid Principle—to identify exactly where investors mentally check out.
+              </p>
+            </div>
+            <!-- Node -->
+            <div class="hidden lg:flex w-10 h-10 rounded-full bg-indigo-600 border-4 border-slate-950 pulse-glow items-center justify-center flex-shrink-0 z-10">
+              <span class="text-white text-xs font-display font-700">1</span>
+            </div>
+            <div class="lg:w-1/2 lg:pl-16">
+              <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 inline-block">
+                <div class="flex gap-3 flex-wrap">
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">MBA Frameworks</span>
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">Investor Psychology</span>
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">Story Mapping</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col lg:flex-row items-center gap-8 mb-16">
+            <div class="lg:w-1/2 lg:text-right lg:pr-16 lg:order-1">
+              <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 inline-block">
+                <div class="flex gap-3 flex-wrap justify-end">
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">15-Slide Architecture</span>
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">Flow Optimization</span>
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20">Momentum Design</span>
+                </div>
+              </div>
+            </div>
+            <!-- Node -->
+            <div class="hidden lg:flex w-10 h-10 rounded-full bg-blue-600 border-4 border-slate-950 items-center justify-center flex-shrink-0 z-10"
+                 style="box-shadow: 0 0 20px rgba(59,130,246,0.4);">
+              <span class="text-white text-xs font-display font-700">2</span>
+            </div>
+            <div class="lg:w-1/2 lg:pl-16 lg:order-3">
+              <span class="font-display font-700 text-blue-500 text-xs tracking-widest uppercase">Step 02</span>
+              <h3 class="font-display font-700 text-2xl md:text-3xl text-white mt-2 mb-3">Structural Engineering</h3>
+              <p class="font-body text-slate-400 leading-relaxed">
+                We map every slide to a strategic purpose, building the 15 essential checkpoints that mirror how institutional investors process opportunity. Each transition is deliberate. Nothing is accidental.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col lg:flex-row items-center gap-8">
+            <div class="lg:w-1/2 lg:text-right lg:pr-16">
+              <span class="font-display font-700 text-violet-500 text-xs tracking-widest uppercase">Step 03</span>
+              <h3 class="font-display font-700 text-2xl md:text-3xl text-white mt-2 mb-3">Visual Polishing</h3>
+              <p class="font-body text-slate-400 leading-relaxed">
+                Applying 2026's ultra-modern branding standards—systematic typography, data visualization, and hierarchy design that communicates authority before a single word is read.
+              </p>
+            </div>
+            <!-- Node -->
+            <div class="hidden lg:flex w-10 h-10 rounded-full bg-violet-600 border-4 border-slate-950 items-center justify-center flex-shrink-0 z-10"
+                 style="box-shadow: 0 0 20px rgba(139,92,246,0.4);">
+              <span class="text-white text-xs font-display font-700">3</span>
+            </div>
+            <div class="lg:w-1/2 lg:pl-16">
+              <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 inline-block">
+                <div class="flex gap-3 flex-wrap">
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20">2026 Design Standards</span>
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20">Data Viz</span>
+                  <span class="text-xs text-slate-400 font-body px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20">Brand Authority</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         SECTION 4: PRICING
+    =================================================== -->
+    <section id="pricing" class="snap-section noise-overlay overflow-hidden">
+
+      <div class="orb w-80 h-80 bg-indigo-600 opacity-15 top-0 right-0"></div>
+      <div class="orb w-72 h-72 bg-blue-700 opacity-10 bottom-0 left-10"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+
+        <p class="font-body text-xs tracking-[0.2em] uppercase text-indigo-400 mb-4 text-center">Pricing</p>
+        <h2 class="font-display font-800 text-5xl md:text-6xl text-white mb-4 leading-tight text-center">
+          Strategic <span class="gradient-text">Investment Levels.</span>
+        </h2>
+        <p class="font-body text-slate-500 text-center mb-14 max-w-xl mx-auto">
+          Choose the engagement level that matches your stage. Every tier delivers investor-grade output.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Essential -->
+          <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col">
+            <div class="mb-6">
+              <p class="font-body text-xs tracking-widest uppercase text-slate-500 mb-1">Essential</p>
+              <div class="flex items-end gap-2">
+                <span class="font-display font-800 text-5xl text-white">$199</span>
+              </div>
+              <p class="font-body text-slate-500 text-sm mt-1">Best for Early Seed / MVP</p>
+            </div>
+
+            <div class="hr-gradient mb-6"></div>
+
+            <ul class="space-y-3 flex-1 mb-8">
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Visual Redesign
+              </li>
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Up to 10 Slides
+              </li>
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Basic Review
+              </li>
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                3-Day Delivery
+              </li>
+            </ul>
+
+            <a href="https://www.awaynear.com/_paylink/AZxw_-Bp"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="block text-center py-3 px-6 rounded-xl border border-slate-700 text-slate-300 hover:border-indigo-500/50 hover:text-white font-body text-sm font-medium transition-all duration-300">
+  Get Started
+</a>
+          </div>
+
+          <!-- Pro (Most Popular) -->
+<div class="glow-card p-8 rounded-2xl bg-slate-900/80 flex flex-col relative">
+  <!-- Badge -->
+  <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+    <span class="bg-gradient-to-r from-indigo-600 to-blue-500 text-white text-xs font-body font-medium px-4 py-1 rounded-full whitespace-nowrap">
+      ★ Most Popular
+    </span>
+  </div>
+
+  <div class="mb-6 mt-2">
+    <p class="font-body text-xs tracking-widest uppercase text-indigo-400 mb-1">Pro</p>
+
+    <!-- CHANGE 1: Strikethrough old price + new price -->
+    <div class="flex flex-col">
+      <span class="font-body text-slate-500 text-sm line-through mb-1">$599</span>
+      <span class="font-display font-800 text-5xl text-white">$399</span>
+    </div>
+
+    <p class="font-body text-slate-500 text-sm mt-1">Best for Series A / Growth</p>
+
+    <!-- CHANGE 2: Scarcity counter -->
+    <div class="flex items-center gap-2 mt-3 px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/25">
+      <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse flex-shrink-0"></span>
+      <span class="font-body text-rose-300 text-xs font-medium">52 of 200 Pro client spots remaining</span>
+    </div>
+  </div>
+
+  <!-- CHANGE 3: Founding rate label -->
+  <div class="hr-gradient mb-6"></div>
+  <p class="font-body text-slate-500 text-xs italic mb-4">Founding Rate — ends when full</p>
+
+  <!-- Features list — UNCHANGED -->
+  <ul class="space-y-3 flex-1 mb-8">
+    <li class="flex items-center gap-3 font-body text-sm text-slate-300">
+      <span class="w-5 h-5 rounded-full bg-indigo-500/30 flex items-center justify-center flex-shrink-0">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Narrative + Visuals
+    </li>
+    <li class="flex items-center gap-3 font-body text-sm text-slate-300">
+      <span class="w-5 h-5 rounded-full bg-indigo-500/30 flex items-center justify-center flex-shrink-0">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Up to 15 Slides
+    </li>
+    <li class="flex items-center gap-3 font-body text-sm text-slate-300">
+      <span class="w-5 h-5 rounded-full bg-indigo-500/30 flex items-center justify-center flex-shrink-0">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      MBA Narrative Audit
+    </li>
+    <li class="flex items-center gap-3 font-body text-sm text-slate-300">
+      <span class="w-5 h-5 rounded-full bg-indigo-500/30 flex items-center justify-center flex-shrink-0">
+        <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      5-Day Delivery
+    </li>
+  </ul>
+
+  <!-- Get Started button — YOUR PAYMENT LINK STAYS HERE UNCHANGED -->
+  <a href="https://www.awaynear.com/_paylink/AZxxAw0G"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="block text-center py-3 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-body text-sm font-medium transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/30">
+    Get Started
+  </a>
+</div>
+
+          <!-- Ultimate -->
+          <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col">
+            <div class="mb-6">
+              <p class="font-body text-xs tracking-widest uppercase text-slate-500 mb-1">Ultimate</p>
+              <div class="flex items-end gap-2">
+                <span class="font-display font-800 text-5xl text-white">$799</span>
+              </div>
+              <p class="font-body text-slate-500 text-sm mt-1">Complex Industrial / SaaS</p>
+            </div>
+
+            <div class="hr-gradient mb-6"></div>
+
+            <ul class="space-y-3 flex-1 mb-8">
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Full Strategic Build
+              </li>
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                25+ Slides
+              </li>
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                Full Financial Storytelling
+              </li>
+              <li class="flex items-center gap-3 font-body text-sm text-slate-400">
+                <span class="w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+                  <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                10-Day Delivery
+              </li>
+            </ul>
+
+            <a href="https://www.awaynear.com/_paylink/AZxxCzoL"
+target="_blank"
+               class="block text-center py-3 px-6 rounded-xl border border-slate-700 text-slate-300 hover:border-indigo-500/50 hover:text-white font-body text-sm font-medium transition-all duration-300">
+              Get Started
+</a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         SECTION 5: 15-SLIDE FRAMEWORK
+    =================================================== -->
+    <section id="framework" class="snap-section noise-overlay overflow-hidden">
+
+      <div class="orb w-80 h-80 bg-blue-700 opacity-10 top-0 left-0"></div>
+      <div class="orb w-64 h-64 bg-indigo-600 opacity-10 bottom-0 right-10"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+
+        <p class="font-body text-xs tracking-[0.2em] uppercase text-indigo-400 mb-4">The Masterpiece</p>
+        <h2 class="font-display font-800 text-5xl md:text-6xl text-white mb-4 leading-tight">
+          The Standard of<br />
+          <span class="gradient-text">Excellence.</span>
+        </h2>
+        <p class="font-body text-slate-500 max-w-xl mb-12">
+          Every Awaynear deck is architected around the 15 essential slides proven to move investors from skepticism to signature.
+        </p>
+
+        <!-- Slides Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          <!-- Each slide pill with number -->
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">01</span>
+            <span class="font-body text-white text-sm font-medium">The Hook</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">02</span>
+            <span class="font-body text-white text-sm font-medium">Status Quo</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">03</span>
+            <span class="font-body text-white text-sm font-medium">Big Change</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">04</span>
+            <span class="font-body text-white text-sm font-medium">The Gap</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">05</span>
+            <span class="font-body text-white text-sm font-medium">Promised Land</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">06</span>
+            <span class="font-body text-white text-sm font-medium">The Magic</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">07</span>
+            <span class="font-body text-white text-sm font-medium">The Proof</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">08</span>
+            <span class="font-body text-white text-sm font-medium">The Market</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">09</span>
+            <span class="font-body text-white text-sm font-medium">Competition</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">10</span>
+            <span class="font-body text-white text-sm font-medium">The Model</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">11</span>
+            <span class="font-body text-white text-sm font-medium">Roadmap</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">12</span>
+            <span class="font-body text-white text-sm font-medium">Team</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">13</span>
+            <span class="font-body text-white text-sm font-medium">Financials</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2">
+            <span class="font-display font-700 text-indigo-400 text-xs">14</span>
+            <span class="font-body text-white text-sm font-medium">The Ask</span>
+          </div>
+          <div class="slide-pill rounded-xl p-4 flex flex-col items-start gap-2 border-indigo-500/40"
+               style="background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.4);">
+            <span class="font-display font-700 text-indigo-400 text-xs">15</span>
+            <span class="font-body text-white text-sm font-medium">The Closing</span>
+          </div>
+        </div>
+
+        <!-- Bottom CTA nudge -->
+        <div class="mt-12 flex items-center gap-6">
+          <a href="#contact"
+             class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-body font-medium px-7 py-3.5 rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/30 text-sm">
+            Start Your Deck
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="font-body text-slate-600 text-sm">Every slide. Every purpose. No filler.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================================================
+         SECTION 6: CONTACT
+    =================================================== -->
+    <section id="contact" class="snap-section noise-overlay overflow-hidden">
+
+      <div class="orb w-96 h-96 bg-indigo-700 opacity-15 top-1/2 left-0 -translate-y-1/2"></div>
+      <div class="orb w-72 h-72 bg-blue-600 opacity-10 bottom-0 right-0"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-6 py-20">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Left: Copy -->
+          <div>
+            <p class="font-body text-xs tracking-[0.2em] uppercase text-indigo-400 mb-4">Contact</p>
+            <h2 class="font-display font-800 text-5xl md:text-6xl text-white mb-6 leading-tight">
+              Engineered<br />for Your
+              <span class="gradient-text"> Growth.</span>
+            </h2>
+            <p class="font-body text-slate-400 leading-relaxed mb-8">
+              Tell us about your startup. We'll respond within 24 hours with a clear plan to transform your pitch into a funding catalyst.
+            </p>
+
+            <!-- Trust signals -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-8" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="font-body text-slate-400 text-sm">24-hour response guarantee</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-8" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="font-body text-slate-400 text-sm">No templates. Custom-built for your stage.</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-8" stroke="#818cf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="font-body text-slate-400 text-sm">NDA on request. Confidentiality guaranteed.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <!-- Using Formspree for serverless form submission. Replace YOUR_FORM_ID with your actual Formspree form ID. -->
+          <!-- Alternative: use action="mailto:awaynear01@gmail.com" method="POST" enctype="text/plain" for mailto fallback -->
+          <div>
+            <form
+              action="https://formspree.io/f/awaynear01@gmail.com"
+              method="POST"
+              class="space-y-5"
+            >
+              <!-- Hidden reply-to field -->
+              <input type="hidden" name="_replyto" value="" />
+              <input type="hidden" name="_subject" value="New Awaynear Inquiry" />
+
+              <!-- Name -->
+              <div>
+                <label class="block font-body text-xs text-slate-500 uppercase tracking-widest mb-2" for="name">
+                  Your Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  placeholder="Jane Founder"
+                  required
+                  class="form-input w-full rounded-xl px-4 py-3.5 font-body text-sm"
+                />
+              </div>
+
+              <!-- Startup Name -->
+              <div>
+                <label class="block font-body text-xs text-slate-500 uppercase tracking-widest mb-2" for="startup">
+                  Startup Name
+                </label>
+                <input
+                  id="startup"
+                  type="text"
+                  name="startup"
+                  placeholder="Your Startup Inc."
+                  required
+                  class="form-input w-full rounded-xl px-4 py-3.5 font-body text-sm"
+                />
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label class="block font-body text-xs text-slate-500 uppercase tracking-widest mb-2" for="email">
+                  Email Address
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="jane@startup.com"
+                  required
+                  class="form-input w-full rounded-xl px-4 py-3.5 font-body text-sm"
+                />
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-body font-medium py-4 rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-indigo-500/30 text-sm">
+                Send My Inquiry →
+              </button>
+
+              <p class="font-body text-slate-600 text-xs text-center">
+                We respond within 24 hours. No spam. Ever.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- ================================================
+           FOOTER (inside last section for snap flow)
+      =============================================== -->
+      <footer class="relative z-10 border-t border-slate-800/60 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+
+          <p class="font-display font-700 text-slate-500 tracking-widest text-sm uppercase">
+            AWAY<span class="text-indigo-500">NEAR</span>
+          </p>
+
+          <p class="font-body text-slate-600 text-xs">
+            © 2026 Awaynear. All rights reserved.
+          </p>
+
+          <!-- LinkedIn Link -->
+          <a href="https://www.linkedin.com/company/awaynear"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="flex items-center gap-2 font-body text-slate-500 hover:text-indigo-400 transition-colors text-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-label="LinkedIn">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            Follow on LinkedIn
+          </a>
+
+        </div>
+      </footer>
+
+    </section>
+
+  </div><!-- end snap-container -->
+
+
+  <!-- =====================================================
+       JAVASCRIPT: Header scroll effect + animations
+  ===================================================== -->
+  <script>
+    // -------------------------------------------------------
+    // 1. Header: transparent → solid on scroll
+    // -------------------------------------------------------
+    const header = document.getElementById('site-header');
+    const container = document.getElementById('scroll-container');
+
+    container.addEventListener('scroll', () => {
+      if (container.scrollTop > 60) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // -------------------------------------------------------
+    // 2. Intersection Observer: fade-up elements on enter
+    // -------------------------------------------------------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          entry.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        }
+      });
+    }, { threshold: 0.15 });
+
+    // Observe all section headings and card groups
+    document.querySelectorAll('.snap-section h2, .snap-section .grid, .snap-section form').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      observer.observe(el);
+    });
+
+    // -------------------------------------------------------
+    // 3. Hero animations: remove initial opacity:0
+    //    (CSS keyframes handle the animation)
+    // -------------------------------------------------------
+    document.querySelectorAll('.animate-fade-up').forEach(el => {
+      // Trigger by removing the inline opacity:0 after a tiny delay
+      // so the CSS animation plays on load
+      setTimeout(() => {
+        el.style.opacity = ''; // let the CSS animation handle it
+      }, 50);
+    });
+
+    // -------------------------------------------------------
+    // 4. Form: update _replyto hidden field with email value
+    // -------------------------------------------------------
+    const emailInput = document.getElementById('email');
+    const replyTo = document.querySelector('input[name="_replyto"]');
+    if (emailInput && replyTo) {
+      emailInput.addEventListener('input', () => {
+        replyTo.value = emailInput.value;
+      });
+    }
+  </script>
+
+</body>
+</html>
